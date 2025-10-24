@@ -67,17 +67,22 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
             InkWell(
-              onTap: () {
-                // replace with your GitHub URL once it’s live
-                // e.g. launchUrl(Uri.parse('https://github.com/yourname/flutter-demo'));
+              onTap: () async {
+                final Uri url = Uri.parse(
+                  'https://github.com/jeffmetcalfe-dev/jeffm-flutter',
+                );
+                if (!await launchUrl(
+                  url,
+                  mode: LaunchMode.externalApplication,
+                )) {
+                  throw Exception('Could not launch $url');
+                }
               },
               child: const Text(
-                'View Source on GitHub',
+                'View on GitHub',
                 style: TextStyle(
-                  color: Colors.deepPurple,
+                  color: Colors.blue,
                   decoration: TextDecoration.underline,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
